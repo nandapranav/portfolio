@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pranav Nanda — Founder. Builder. Golfer.</title>
+<meta name="description" content="Founder of FeTherapy (1,000+ monthly users). Full-stack dev. UCSD. Varsity golfer. I start things.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--fg:#f3efe8;--mut:#8a867d;--acc:#c6ff3d;--vio:#b58cff;--card:#0f0f14;--line:#23232b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(6) infinite}
+@keyframes g{0%{transform:translate(0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:8px;height:8px;background:var(--acc)}
+#cur2{width:38px;height:38px;border:1px solid var(--acc);transition:width .25s,height .25s,background .25s,opacity .25s;display:grid;place-items:center;font:700 10px 'JetBrains Mono';color:#000;letter-spacing:.05em}
+#cur2.big{width:88px;height:88px;background:var(--acc)}
+@media(hover:none){body{cursor:auto}#cur,#cur2{display:none}}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:95}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99;display:grid;place-items:center;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#loader.out{transform:translateY(-100%)}
+#loader .n{font:400 clamp(80px,18vw,220px) Anton;color:var(--acc);line-height:1}
+#loader small{display:block;text-align:center;font:400 12px 'JetBrains Mono';color:var(--mut);letter-spacing:.2em;margin-top:10px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;padding:22px 4vw;display:flex;justify-content:space-between;align-items:center;z-index:50;mix-blend-mode:difference}
+nav .logo{font:400 22px Anton;letter-spacing:.05em}
+nav ul{display:flex;gap:30px;list-style:none;font:400 12px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.1em}
+nav a{position:relative}nav ul a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:#fff;transition:.3s}nav ul a:hover:after{width:100%}
+@media(max-width:700px){nav ul{display:none}}
+section{position:relative;padding:14vh 4vw}
+.tag{font:400 12px 'JetBrains Mono';color:var(--acc);letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px;display:block}
+h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+/* hero */
+#hero{min-height:100vh;display:grid;align-items:end;padding-bottom:8vh;overflow:hidden}
+#hero .photo{position:absolute;right:4vw;top:12vh;width:min(34vw,460px);aspect-ratio:3/4.3;border-radius:200px 200px 24px 24px;overflow:hidden;will-change:transform;box-shadow:0 0 120px rgba(198,255,61,.15)}
+#hero .photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .6s,transform .8s;transform:scale(1.08)}
+#hero .photo:hover img{filter:grayscale(0);transform:scale(1)}
+#hero .photo:after{content:"hover me";position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:400 10px 'JetBrains Mono';letter-spacing:.2em;text-transform:uppercase;background:#000a;padding:6px 12px;border-radius:99px;backdrop-filter:blur(8px)}
+.blob{position:absolute;width:50vw;height:50vw;border-radius:50%;filter:blur(120px);opacity:.25;background:radial-gradient(var(--vio),transparent 70%);top:-10vw;left:-10vw;pointer-events:none}
+.blob.b2{background:radial-gradient(var(--acc),transparent 70%);top:auto;left:auto;right:-15vw;bottom:-15vw;opacity:.12}
+#hero h1{font:400 clamp(70px,17vw,300px) Anton;line-height:.84;text-transform:uppercase;letter-spacing:-.015em;position:relative;z-index:2;mix-blend-mode:difference}
+#hero h1 .l{display:block;overflow:hidden}
+#hero h1 .l span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
+.go #hero h1 .l span{transform:none}
+#hero h1 .l:nth-child(2) span{transition-delay:.12s;-webkit-text-stroke:2px var(--fg);color:transparent}
+.sub{font:400 14px 'JetBrains Mono';max-width:520px;margin-top:34px;color:var(--mut);line-height:1.7;position:relative;z-index:2}
+.sub b{color:var(--acc);font-weight:700}
+#roles{color:var(--fg)}
+.cta{display:flex;gap:14px;margin-top:34px;position:relative;z-index:2;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 30px;border-radius:99px;font:700 12px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--fg);transition:background .3s,color .3s}
+.btn.p{background:var(--acc);color:#000;border-color:var(--acc)}
+.btn:hover{background:var(--fg);color:#000}
+.scroll{position:absolute;bottom:30px;right:4vw;font:400 10px 'JetBrains Mono';letter-spacing:.2em;writing-mode:vertical-rl;color:var(--mut)}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--acc);color:#000;transform:rotate(-1.2deg);margin:-2vh -2vw}
+.mq div{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:m 28s linear infinite;font:400 44px Anton;text-transform:uppercase}
+.mq:hover div{animation-play-state:paused}
+@keyframes m{to{transform:translateX(-50%)}}
+/* about */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+#about .big{font:300 clamp(24px,3vw,44px)/1.25 Inter;letter-spacing:-.02em}
+#about .big em{font-style:normal;color:var(--acc)}
+.words span{opacity:.15;transition:opacity .3s}.words span.on{opacity:1}
+.port{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;transform-style:preserve-3d}
+.port img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) contrast(1.05)}
+.port .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff4,transparent 50%);mix-blend-mode:overlay}
+@media(max-width:800px){#about{grid-template-columns:1fr}#hero .photo{position:relative;right:auto;top:auto;width:70vw;margin:90px auto 30px}#hero{align-items:start}}
+/* stats */
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);padding:0;border-block:1px solid var(--line)}
+.stat{background:var(--bg);padding:8vh 3vw;transition:background .3s}
+.stat:hover{background:var(--card)}
+.stat .v{font:400 clamp(50px,7vw,120px) Anton;color:var(--acc);line-height:1}
+.stat p{font:400 12px 'JetBrains Mono';color:var(--mut);text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
+@media(max-width:800px){#stats{grid-template-columns:1fr 1fr}}
+/* receipts */
+#work header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:8vh}
+#work header p{font:400 13px 'JetBrains Mono';color:var(--mut);max-width:320px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;will-change:transform;transition:border-color .3s}
+.card.w{grid-column:span 8}.card.h{grid-column:span 6}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.13),transparent 40%);opacity:0;transition:opacity .3s}
+.card:hover:before{opacity:1}.card:hover{border-color:#444}
+.card .no{font:400 12px 'JetBrains Mono';color:var(--mut)}
+.card h3{font:400 clamp(30px,3.6vw,56px) Anton;text-transform:uppercase;line-height:1;margin:18px 0 12px}
+.card p{color:#b9b5ac;font-size:15px;line-height:1.55;max-width:46ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips i{font:400 10px 'JetBrains Mono';font-style:normal;border:1px solid #333;border-radius:99px;padding:6px 12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.card .big{position:absolute;right:-10px;top:-30px;font:400 180px Anton;color:#ffffff06;pointer-events:none}
+.card.hot{background:linear-gradient(135deg,#1a2a05,#0f0f14 60%);border-color:#3b4f12}
+.live{display:inline-flex;align-items:center;gap:8px;font:700 10px 'JetBrains Mono';color:var(--acc);letter-spacing:.15em}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.5s infinite}
+@keyframes p{50%{box-shadow:0 0 0 8px #c6ff3d00;opacity:.4}0%{box-shadow:0 0 0 0 #c6ff3d88}}
+@media(max-width:900px){.card,.card.w,.card.h{grid-column:span 12}}
+/* golf */
+#golf{text-align:center}
+#golf canvas{width:min(100%,900px);height:auto;aspect-ratio:900/420;border-radius:26px;border:1px solid var(--line);background:#0b140a;margin-top:6vh;touch-action:none;cursor:crosshair}
+#golfmsg{font:400 12px 'JetBrains Mono';color:var(--mut);margin-top:16px;letter-spacing:.1em}
+/* squid */
+#squid{background:linear-gradient(180deg,var(--bg),#1a0a14 50%,var(--bg));text-align:center;overflow:hidden}
+.shapes{display:flex;justify-content:center;gap:5vw;margin-bottom:5vh}
+.shapes svg{width:clamp(50px,9vw,120px);fill:none;stroke:#ff2e88;stroke-width:6;transition:transform .6s,stroke .3s}
+.shapes svg:hover{transform:rotate(180deg) scale(1.2);stroke:var(--acc)}
+#squid h2{color:#ff2e88}
+#squid p{max-width:560px;margin:26px auto 36px;color:#c9aab9;line-height:1.6}
+/* contact */
+#contact{text-align:center;min-height:100vh;display:grid;place-content:center}
+#contact h2{font-size:clamp(60px,15vw,260px)}
+#contact h2 a{display:inline-block;transition:color .3s}#contact h2 a:hover{color:var(--acc);font-style:italic}
+.soc{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px 'JetBrains Mono';color:var(--mut);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.19,1,.22,1)}.rv.in{opacity:1;transform:none}
+#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,200%);background:var(--acc);color:#000;padding:14px 26px;border-radius:99px;font:700 12px 'JetBrains Mono';z-index:98;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+#toast.s{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div><div id="cur"></div><div id="cur2"></div><div id="prog"></div>
+<div id="loader"><div><div class="n" id="ln">0</div><small>BOOTING PRANAV.EXE — NO SLEEP DETECTED</small></div></div>
+<div id="toast"></div>
+
+<nav><a class="logo mag" href="#hero">PN.</a>
+<ul><li><a href="#about">About</a></li><li><a href="#work">Receipts</a></li><li><a href="#golf">Play</a></li><li><a href="#contact">DM me</a></li></ul></nav>
+
+<section id="hero">
+<div class="blob"></div><div class="blob b2"></div>
+<div class="photo" data-par="-.08"><img src="img/portrait.webp" alt="Pranav Nanda"></div>
+<div>
+<span class="tag">// UC San Diego · San Diego, CA</span>
+<h1><span class="l"><span>Pranav</span></span><span class="l"><span>Nanda</span></span></h1>
+<p class="sub">I start things. Sometimes they pop off. Sometimes I forget to eat.<br><br><b>→</b> <span id="roles"></span><span class="caret">▌</span></p>
+<div class="cta"><a href="#work" class="btn p mag" data-c="SEE">See the receipts</a><a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="btn mag">Slide into my DMs</a><a href="https://github.com/nandapranav" target="_blank" rel="noopener" class="btn mag">GitHub ↗</a></div>
+</div>
+<span class="scroll">SCROLL ↓</span>
+</section>
+
+<div class="mq"><div id="mqin"></div></div>
+
+<section id="about">
+<div>
+<span class="tag rv">// 01 — who</span>
+<p class="big words" id="bio">Founder. Full-stack dev. Varsity golfer. I'm building a mental-health AI that 1,000+ people use every month — and I believe ambition without execution is just really good vocabulary. I build, and I can tell the story: code, content, community. I reply to every message. Yes, even the 267 in one day.</p>
+</div>
+<div class="port rv" id="tilt"><img src="img/beach.webp" alt="Pranav at the beach"><div class="glare"></div></div>
+</section>
+
+<section id="stats">
+<div class="stat rv"><div class="v" data-n="1000" data-s="+">0</div><p>Monthly users on FeTherapy</p></div>
+<div class="stat rv"><div class="v" data-n="2000" data-s="+" data-p="$">0</div><p>Raised for girls' education</p></div>
+<div class="stat rv"><div class="v" data-n="8655">0</div><p>LinkedIn followers</p></div>
+<div class="stat rv"><div class="v" data-n="267">0</div><p>Messages answered in one day</p></div>
+</section>
+
+<section id="work">
+<header><div><span class="tag">// 02 — the receipts</span><h2 class="rv">Things I<br>shipped</h2></div><p>Move your cursor over the cards. Everything here is real. Mostly built at 2AM.</p></header>
+<div class="grid">
+<article class="card w hot rv"><span class="big">01</span><div><span class="live">LIVE · 1,000+ MONTHLY USERS</span><h3>FeTherapy</h3><p>A free mental-health AI I founded and built end to end — site, chatbot, deployment — so teens could talk to something smarter than Snapchat AI. 1,000+ people use it every month.</p></div><div><div class="chips"><i>Founder</i><i>AI</i><i>Full-stack</i><i>Deployed on Vercel</i></div><a class="btn p mag" style="margin-top:22px" href="https://fetherapy.vercel.app" target="_blank" rel="noopener" data-c="OPEN">Try it live ↗</a></div></article>
+<article class="card w rv"><span class="big">W</span><div><span class="live">WEBSITES · WHAT I DO BEST</span><h3>I build websites that earn their keep</h3><p>Fast, responsive, designed-not-templated sites — from a live AI product to small-business sites. Seaside is my current build: websites for small food businesses in San Diego. I handle design, front-end, content and deployment, so clients get one person and a live link.</p></div><div class="chips"><i>HTML / CSS / JS</i><i>Next.js</i><i>Responsive design</i><i>Vercel</i><i>Small business</i><i>Content + SEO</i></div></article>
+<article class="card rv"><span class="big">GH</span><div><span class="no">OPEN SOURCE</span><h3>navdesign</h3><p>A free website-design skill &amp; plugin for Claude Code: design-first workflow, 10 aesthetic directions, design systems, anti-slop rules and an HTML audit script.</p></div><div><div class="chips"><i>Python</i><i>Design systems</i></div><a class="btn mag" style="margin-top:22px" href="https://github.com/nandapranav/navdesign" target="_blank" rel="noopener" data-c="CODE">View repo ↗</a></div></article>
+<article class="card rv"><span class="big">02</span><div><span class="no">IMPACT</span><h3>Menstrual health initiative</h3><p>Raised $2,000+ for menstrual health education in India — while people said a teenage boy shouldn't be involved. Watch me.</p></div><div class="chips"><i>$2K+ raised</i><i>Girls' education</i></div></article>
+<article class="card h rv"><span class="big">03</span><div><span class="no">CLIMATE</span><h3>C-Daith</h3><p>Started because the world's on fire and someone had to do something.</p></div><div class="chips"><i>Founder</i><i>Climate</i></div></article>
+<article class="card h rv"><span class="big">04</span><div><span class="no">HEALTH</span><h3>Nicotine-Free Advocates</h3><p>Co-founded because the vape epidemic was actually getting boring. Peer-led, loud, and aimed at students.</p></div><div class="chips"><i>Co-founder</i><i>Advocacy</i></div></article>
+<article class="card rv"><span class="big">05</span><div><span class="no">CODE</span><h3>Full-stack intern</h3><p>Pinnacle Full-Stack Interns. Shipping real features, not tutorials.</p></div><div class="chips"><i>Full-stack</i><i>Web dev</i></div></article>
+<article class="card rv"><span class="big">06</span><div><span class="no">CODE</span><h3>DSA @ UT Dallas</h3><p>Data structures &amp; algorithms internship at UT Dallas. The fundamentals under everything I build.</p></div><div class="chips"><i>DS&amp;A</i><i>UT Dallas</i></div></article>
+<article class="card rv"><span class="big">07</span><div><span class="no">CONTENT</span><h3>Texas Environmental Action Movement</h3><p>Social media volunteer — turning climate action into content people actually watch.</p></div><div class="chips"><i>Social</i><i>Storytelling</i></div></article>
+</div>
+</section>
+
+<section id="golf">
+<span class="tag">// 03 — varsity golfer, remember?</span>
+<h2 class="rv">Sink the putt</h2>
+<canvas id="cv" width="900" height="420"></canvas>
+<p id="golfmsg">DRAG BACKWARDS FROM THE BALL · RELEASE TO PUTT</p>
+</section>
+
+<section id="squid">
+<div class="shapes"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg><svg viewBox="0 0 100 100"><path d="M50 8 L94 90 H6 Z" stroke-linejoin="round"/></svg><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80"/></svg></div>
+<span class="tag" style="color:#ff2e88">// 04 — on LinkedIn</span>
+<h2 class="rv">LinkedIn<br>Squid Games</h2>
+<p>An elimination-style content showdown I built for creators and Gen Z grinders. Custom prompts. Brutal rounds. Most engaging posts survive. Season 1 hit 39 comments on the announcement alone.</p>
+<a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="btn mag" style="border-color:#ff2e88;color:#ff2e88">Are you in?</a>
+</section>
+
+<section id="contact">
+<span class="tag">// 05 — hire me or build with me</span>
+<h2><a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="mag">Let's<br>talk →</a></h2>
+<p class="sub" style="margin:30px auto 0;text-align:center">Internship in software, social, or marketing? Building something cool? Fixing something broken? I'm your guy. DM me.</p>
+<div class="soc"><a class="btn p mag" href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="https://github.com/nandapranav" target="_blank" rel="noopener">GitHub</a><a class="btn mag" href="https://fetherapy.vercel.app" target="_blank" rel="noopener">FeTherapy live</a><a class="btn mag" href="#hero">Back to top ↑</a></div>
+</section>
+<footer><span>© 2026 Pranav Nanda</span><span>Built at 2AM. Psst — try the Konami code.</span><span>San Diego, CA</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fine=matchMedia('(hover:hover)').matches;
+/* loader */
+let n=0;const ln=$('#ln');
+const iv=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('go')},250)}ln.textContent=n},45);
+/* cursor */
+const c1=$('#cur'),c2=$('#cur2');let mx=0,my=0,x2=0,y2=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
+(function f(){x2+=(mx-x2)*.15;y2+=(my-y2)*.15;c2.style.transform=`translate(${x2}px,${y2}px) translate(-50%,-50%)`;requestAnimationFrame(f)})();
+$$('a,.btn,.card,.photo').forEach(el=>{el.addEventListener('mouseenter',()=>{c2.classList.add('big');c2.textContent=el.dataset.c||(el.classList.contains('card')?'VIEW':'')});el.addEventListener('mouseleave',()=>{c2.classList.remove('big');c2.textContent=''})});
+/* magnetic */
+$$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+/* typed roles */
+const roles=['Founder, FeTherapy','Full-stack developer','Varsity golfer','Storyteller & content nerd','Chaos-fueled executor'];let ri=0,ci=0,del=false;
+(function t(){const w=roles[ri];$('#roles').textContent=w.slice(0,ci);if(!del&&ci++==w.length){del=true;return setTimeout(t,1400)}if(del&&--ci<0){del=false;ci=0;ri=(ri+1)%roles.length}setTimeout(t,del?30:70)})();
+/* marquee */
+const mq=['FOUNDER','WEBSITES','FULL-STACK','VARSITY GOLF','UC SAN DIEGO','SHIPS FAST','1,000+ USERS','$2K+ RAISED','CONTENT','COMMUNITY'];
+$('#mqin').innerHTML=[...mq,...mq,...mq,...mq].map(w=>`<span>${w}</span><span>✦</span>`).join('');
+/* word-reveal bio */
+const bio=$('#bio');bio.innerHTML=bio.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const ws=$$('#bio span');
+/* scroll */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(e=>rv.observe(e));
+const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,t=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'';let st=null;(function a(ts){st??=ts;const k=Math.min((ts-st)/1800,1),v=Math.floor(t*(1-Math.pow(1-k,4)));el.textContent=p+v.toLocaleString()+(k==1?s:'');k<1&&requestAnimationFrame(a)})(performance.now())}),{threshold:.6});
+$$('.v').forEach(e=>cnt.observe(e));
+addEventListener('scroll',()=>{const h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-h.clientHeight);$('#prog').style.width=sc*100+'%';
+const r=bio.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.3),0),1);ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<p));
+$$('[data-par]').forEach(el=>el.style.transform=`translateY(${scrollY*el.dataset.par}px)`)},{passive:true});
+/* tilt + spotlight */
+$$('.card').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');if(fine)el.style.transform=`perspective(900px) rotateY(${(x/r.width-.5)*8}deg) rotateX(${(.5-y/r.height)*8}deg)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+const tl=$('#tilt');tl.addEventListener('mousemove',e=>{const r=tl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tl.style.transform=`perspective(900px) rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg)`;tl.style.setProperty('--mx',x*100+'%');tl.style.setProperty('--my',y*100+'%')});tl.addEventListener('mouseleave',()=>tl.style.transform='');
+/* golf */
+const cv=$('#cv'),g=cv.getContext('2d'),W=900,H=420;
+let ball,hole={x:790,y:210,r:15},drag=null,shots=0,done=false,wind=[];
+function reset(){ball={x:110,y:210,vx:0,vy:0};done=false;shots=0;$('#golfmsg').textContent='DRAG BACKWARDS FROM THE BALL · RELEASE TO PUTT';hole.y=110+Math.random()*200}
+reset();
+const pos=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*W/r.width,y:(t.clientY-r.top)*H/r.height}};
+const moving=()=>Math.hypot(ball.vx,ball.vy)>.15;
+cv.addEventListener('pointerdown',e=>{if(moving())return;const p=pos(e);if(Math.hypot(p.x-ball.x,p.y-ball.y)<60){if(done)reset();drag=p;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(drag)drag=pos(e)});
+cv.addEventListener('pointerup',()=>{if(!drag)return;const dx=ball.x-drag.x,dy=ball.y-drag.y,m=Math.min(Math.hypot(dx,dy),160),a=Math.atan2(dy,dx);ball.vx=Math.cos(a)*m*.13;ball.vy=Math.sin(a)*m*.13;shots++;drag=null});
+(function loop(){
+g.clearRect(0,0,W,H);
+for(let i=0;i<14;i++){g.fillStyle=i%2?'#0e1a0c':'#10200e';g.fillRect(i*W/14,0,W/14,H)}
+g.fillStyle='#000';g.beginPath();g.arc(hole.x,hole.y,hole.r,0,7);g.fill();
+g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(hole.x,hole.y);g.lineTo(hole.x,hole.y-70);g.stroke();g.fillStyle='#c6ff3d';g.beginPath();g.moveTo(hole.x,hole.y-70);g.lineTo(hole.x+34,hole.y-58);g.lineTo(hole.x,hole.y-46);g.fill();
+if(!done){ball.x+=ball.vx;ball.y+=ball.vy;ball.vx*=.985;ball.vy*=.985;
+if(ball.x<8||ball.x>W-8){ball.vx*=-.8;ball.x=Math.min(Math.max(ball.x,8),W-8)}if(ball.y<8||ball.y>H-8){ball.vy*=-.8;ball.y=Math.min(Math.max(ball.y,8),H-8)}
+const d=Math.hypot(ball.x-hole.x,ball.y-hole.y),sp=Math.hypot(ball.vx,ball.vy);
+if(d<hole.r&&sp<7){done=true;ball.x=hole.x;ball.y=hole.y;const msg=shots==1?'HOLE IN ONE. THAT\'S THE VARSITY IN ME.':`SUNK IN ${shots} — DRAG TO PLAY AGAIN`;$('#golfmsg').textContent=msg;toast(shots==1?'🏌️ HOLE IN ONE':'⛳ NICE PUTT')}
+else if(d<hole.r*2.5&&sp<7){ball.vx+=(hole.x-ball.x)*.003;ball.vy+=(hole.y-ball.y)*.003}}
+if(!done){g.fillStyle='#fff';g.shadowColor='#c6ff3d';g.shadowBlur=14;g.beginPath();g.arc(ball.x,ball.y,8,0,7);g.fill();g.shadowBlur=0}
+if(drag){const dx=ball.x-drag.x,dy=ball.y-drag.y,m=Math.min(Math.hypot(dx,dy),160),a=Math.atan2(dy,dx);g.strokeStyle='#c6ff3d';g.setLineDash([6,8]);g.lineWidth=3;g.beginPath();g.moveTo(ball.x,ball.y);g.lineTo(ball.x+Math.cos(a)*m*2.4,ball.y+Math.sin(a)*m*2.4);g.stroke();g.setLineDash([]);g.fillStyle='#c6ff3d';g.font='12px JetBrains Mono';g.fillText(Math.round(m/1.6)+'%',ball.x-12,ball.y-18)}
+requestAnimationFrame(loop)})();
+/* easter egg */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2200)}
+const kk=[38,38,40,40,37,39,37,39,66,65];let ki=0;
+addEventListener('keydown',e=>{ki=e.keyCode==kk[ki]?ki+1:0;if(ki==kk.length){ki=0;toast('🔥 CHAOS MODE UNLOCKED');document.documentElement.style.setProperty('--acc','#ff2e88');document.body.style.animation='h 3s linear infinite';const s=document.createElement('style');s.textContent='@keyframes h{to{filter:hue-rotate(360deg)}}';document.head.appendChild(s)}});
+</script>
+</body>
+</html>
