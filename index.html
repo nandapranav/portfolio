@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pranav Nanda — Founder. Builder. Golfer.</title>
+<title>Pranav Nanda — Full-Stack Developer & Founder (FeTherapy, 1,000+ users)</title>
 <meta name="description" content="Founder of FeTherapy (1,000+ monthly users). Full-stack dev. UCSD. Varsity golfer. I start things.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -56,6 +56,10 @@ h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase
 .btn{display:inline-block;padding:16px 30px;border-radius:99px;font:700 12px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--fg);transition:background .3s,color .3s}
 .btn.p{background:var(--acc);color:#000;border-color:var(--acc)}
 .btn:hover{background:var(--fg);color:#000}
+.snap{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;position:relative;z-index:2;max-width:760px}
+.snap b,.snap .open{font:400 11px 'JetBrains Mono';letter-spacing:.06em;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:#0d0d11cc;backdrop-filter:blur(8px)}
+.snap .open{border-color:var(--acc);color:var(--acc);display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.snap .open i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:p 1.5s infinite}
 .scroll{position:absolute;bottom:30px;right:4vw;font:400 10px 'JetBrains Mono';letter-spacing:.2em;writing-mode:vertical-rl;color:var(--mut)}
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--acc);color:#000;transform:rotate(-1.2deg);margin:-2vh -2vw}
@@ -137,6 +141,7 @@ footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px
 <p class="sub">I start things. Sometimes they pop off. Sometimes I forget to eat.<br><br><b>→</b> <span id="roles"></span><span class="caret">▌</span></p>
 <div class="cta"><a href="#work" class="btn p mag" data-c="SEE">See the receipts</a><a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="btn mag">Slide into my DMs</a><a href="https://github.com/nandapranav" target="_blank" rel="noopener" class="btn mag">GitHub ↗</a></div>
 </div>
+<div class="snap"><span class="open"><i></i>Open to internships · Software · Web · Social</span><b>Founder, FeTherapy — 1,000+ monthly users</b><b>$2K+ raised for girls' education</b><b>Full-stack intern · UC San Diego</b><b>Websites shipped &amp; live</b></div>
 <span class="scroll">SCROLL ↓</span>
 </section>
 
@@ -200,7 +205,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fine=matchMedia('(hover:hover)').matches;
 /* loader */
 let n=0;const ln=$('#ln');
-const iv=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('go')},250)}ln.textContent=n},45);
+const iv=setInterval(()=>{n+=Math.ceil(Math.random()*18);if(n>=100){n=100;clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('go')},250)}ln.textContent=n},45);
 /* cursor */
 const c1=$('#cur'),c2=$('#cur2');let mx=0,my=0,x2=0,y2=0;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
