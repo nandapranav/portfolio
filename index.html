@@ -53,9 +53,36 @@ h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase
 .sub b{color:var(--acc);font-weight:700}
 #roles{color:var(--fg)}
 .cta{display:flex;gap:14px;margin-top:22px;position:relative;z-index:2;flex-wrap:wrap}
-.btn{display:inline-block;padding:16px 30px;border-radius:99px;font:700 12px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--fg);transition:background .3s,color .3s}
+.btn{display:inline-block;position:relative;overflow:hidden;isolation:isolate;padding:16px 30px;border-radius:99px;font:700 12px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--fg);transition:color .4s,border-color .4s,transform .4s cubic-bezier(.19,1,.22,1)}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);border-radius:inherit;transform:translateY(101%);transition:transform .45s cubic-bezier(.19,1,.22,1)}
+.btn:hover:before{transform:none}
 .btn.p{background:var(--acc);color:#000;border-color:var(--acc)}
-.btn:hover{background:var(--fg);color:#000}
+.btn:hover{color:#000;border-color:var(--fg)}
+.btn:active{transform:scale(.95)!important}
+/* cursor ripple */
+.rip{position:fixed;width:20px;height:20px;border:2px solid var(--acc);border-radius:50%;pointer-events:none;z-index:101;transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+#cur2.big{mix-blend-mode:normal}
+#cur2.down{width:28px;height:28px}
+/* heading line reveal */
+h2.rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.77,0,.18,1)}
+h2.rv.in{clip-path:inset(0 0 -10% 0)}
+/* hero chars */
+#hero h1 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);transition:transform 1s cubic-bezier(.19,1,.22,1),color .3s}
+.go #hero h1 .ch{transform:none}
+#hero h1 .l span{transform:none!important}
+#hero h1 .ch:hover{color:var(--acc);-webkit-text-stroke:0;transform:translateY(-8px)!important;transition-duration:.25s}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.19,1,.22,1)}
+.go .fade-up{opacity:1;transform:none}
+.snap>*{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.19,1,.22,1)}
+.go .snap>*{opacity:1;transform:none}
+.blob{animation:drift 18s ease-in-out infinite alternate}
+.blob.b2{animation-duration:24s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
+.scroll{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+nav ul a.act{color:var(--acc)}nav ul a.act:after{width:100%}
+.confetti{position:fixed;width:8px;height:12px;pointer-events:none;z-index:97;border-radius:2px}
 .snap{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:2;max-width:760px}
 .snap b,.snap .open{font:400 11px 'JetBrains Mono';letter-spacing:.06em;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:#0d0d11cc;backdrop-filter:blur(8px)}
 .snap .open{border-color:var(--acc);color:var(--acc);display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -63,9 +90,9 @@ h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase
 .scroll{position:absolute;bottom:30px;right:4vw;font:400 10px 'JetBrains Mono';letter-spacing:.2em;writing-mode:vertical-rl;color:var(--mut)}
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--acc);color:#000;transform:rotate(-1.2deg);margin:-2vh -2vw}
-.mq div{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:m 28s linear infinite;font:400 44px Anton;text-transform:uppercase}
-.mq:hover div{animation-play-state:paused}
-@keyframes m{to{transform:translateX(-50%)}}
+.mq div{display:flex;gap:50px;white-space:nowrap;width:max-content;font:400 44px Anton;text-transform:uppercase;will-change:transform}
+.mq span:nth-child(even){display:inline-block;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* about */
 #about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
 #about .big{font:300 clamp(24px,3vw,44px)/1.25 Inter;letter-spacing:-.02em}
@@ -88,8 +115,18 @@ h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .card{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;will-change:transform;transition:border-color .3s}
 .card.w{grid-column:span 8}.card.h{grid-column:span 6}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.13),transparent 40%);opacity:0;transition:opacity .3s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.13),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:0}
+.card>div{position:relative;z-index:1}
 .card:hover:before{opacity:1}.card:hover{border-color:#444}
+.card[data-href]{cursor:pointer}
+.card[data-href]:hover{border-color:var(--acc)}
+.card:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.19,1,.22,1);pointer-events:none}
+.card:hover:after{transform:scaleX(1)}
+.card h3{transition:transform .5s cubic-bezier(.19,1,.22,1)}.card:hover h3{transform:translateX(6px)}
+.card .big{transition:transform .8s cubic-bezier(.19,1,.22,1),color .5s}.card:hover .big{transform:translate(-14px,10px) rotate(-6deg);color:#ffffff0d}
+.chips i{opacity:0;transform:translateY(10px) scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.19,1,.22,1),border-color .3s,color .3s}
+.rv.in .chips i{opacity:1;transform:none}
+.card:hover .chips i{border-color:#555;color:var(--fg)}
 .card .no{font:400 12px 'JetBrains Mono';color:var(--mut)}
 .card h3{font:400 clamp(30px,3.6vw,56px) Anton;text-transform:uppercase;line-height:1;margin:18px 0 12px}
 .card p{color:#b9b5ac;font-size:15px;line-height:1.55;max-width:46ch}
@@ -119,6 +156,7 @@ h2{font:400 clamp(48px,9vw,150px) Anton;line-height:.92;text-transform:uppercase
 .soc{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
 footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px 'JetBrains Mono';color:var(--mut);border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1s,transform 1s cubic-bezier(.19,1,.22,1)}.rv.in{opacity:1;transform:none}
+.card.rv.done{transition:opacity .3s,transform .2s ease-out,border-color .3s}
 #toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,200%);background:var(--acc);color:#000;padding:14px 26px;border-radius:99px;font:700 12px 'JetBrains Mono';z-index:98;transition:transform .5s cubic-bezier(.19,1,.22,1)}
 #toast.s{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -136,10 +174,10 @@ footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px
 <div class="blob"></div><div class="blob b2"></div>
 <div class="photo" data-par="-.08"><img src="img/portrait.webp" alt="Pranav Nanda"></div>
 <div>
-<span class="tag">// UC San Diego · San Diego, CA</span>
+<span class="tag fade-up" style="transition-delay:.5s">// UC San Diego · San Diego, CA</span>
 <h1><span class="l"><span>Pranav</span></span><span class="l"><span>Nanda</span></span></h1>
-<p class="sub">I start things. Sometimes they pop off. Sometimes I forget to eat.<br><br><b>→</b> <span id="roles"></span><span class="caret">▌</span></p>
-<div class="cta"><a href="#work" class="btn p mag" data-c="SEE">See the receipts</a><a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="btn mag">Slide into my DMs</a><a href="https://github.com/nandapranav" target="_blank" rel="noopener" class="btn mag">GitHub ↗</a></div>
+<p class="sub fade-up" style="transition-delay:.7s">I start things. Sometimes they pop off. Sometimes I forget to eat.<br><br><b>→</b> <span id="roles"></span><span class="caret">▌</span></p>
+<div class="cta fade-up" style="transition-delay:.85s"><a href="#work" class="btn p mag" data-c="SEE">See the receipts</a><a href="https://www.linkedin.com/in/pranavnandach/" target="_blank" rel="noopener" class="btn mag" data-c="DM">Slide into my DMs</a><a href="https://github.com/nandapranav" target="_blank" rel="noopener" class="btn mag">GitHub ↗</a></div>
 </div>
 <div class="snap"><span class="open"><i></i>Open to internships · Software · Web · Social</span><b>Founder, FeTherapy — 1,000+ monthly users</b><b>$2K+ raised for girls' education</b><b>Full-stack intern · UC San Diego</b><b>Websites shipped &amp; live</b></div>
 <span class="scroll">SCROLL ↓</span>
@@ -163,11 +201,11 @@ footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px
 </section>
 
 <section id="work">
-<header><div><span class="tag">// 02 — the receipts</span><h2 class="rv">Things I<br>shipped</h2></div><p>Move your cursor over the cards. Everything here is real. Mostly built at 2AM.</p></header>
+<header><div><span class="tag">// 02 — the receipts</span><h2 class="rv">Things I<br>shipped</h2></div><p>Click a card to open it. Everything here is real. Mostly built at 2AM.</p></header>
 <div class="grid">
-<article class="card w hot rv"><span class="big">01</span><div><span class="live">LIVE · 1,000+ MONTHLY USERS</span><h3>FeTherapy</h3><p>A free mental-health AI I founded and built end to end — site, chatbot, deployment — so teens could talk to something smarter than Snapchat AI. 1,000+ people use it every month.</p></div><div><div class="chips"><i>Founder</i><i>AI</i><i>Full-stack</i><i>Deployed on Vercel</i></div><a class="btn p mag" style="margin-top:22px" href="https://fetherapy.vercel.app" target="_blank" rel="noopener" data-c="OPEN">Try it live ↗</a></div></article>
-<article class="card w rv"><span class="big">W</span><div><span class="live">WEBSITES · WHAT I DO BEST</span><h3>I build websites that earn their keep</h3><p>Fast, responsive, designed-not-templated sites — from a live AI product to small-business sites. Seaside is my current build: websites for small food businesses in San Diego. I handle design, front-end, content and deployment, so clients get one person and a live link.</p></div><div class="chips"><i>HTML / CSS / JS</i><i>Next.js</i><i>Responsive design</i><i>Vercel</i><i>Small business</i><i>Content + SEO</i></div></article>
-<article class="card rv"><span class="big">GH</span><div><span class="no">OPEN SOURCE</span><h3>navdesign</h3><p>A free website-design skill &amp; plugin for Claude Code: design-first workflow, 10 aesthetic directions, design systems, anti-slop rules and an HTML audit script.</p></div><div><div class="chips"><i>Python</i><i>Design systems</i></div><a class="btn mag" style="margin-top:22px" href="https://github.com/nandapranav/navdesign" target="_blank" rel="noopener" data-c="CODE">View repo ↗</a></div></article>
+<article class="card w hot rv" data-href="https://fetherapy.vercel.app" data-c="OPEN"><span class="big">01</span><div><span class="live">LIVE · 1,000+ MONTHLY USERS</span><h3>FeTherapy</h3><p>A free mental-health AI I founded and built end to end — site, chatbot, deployment — so teens could talk to something smarter than Snapchat AI. 1,000+ people use it every month.</p></div><div><div class="chips"><i>Founder</i><i>AI</i><i>Full-stack</i><i>Deployed on Vercel</i></div><a class="btn p mag" style="margin-top:22px" href="https://fetherapy.vercel.app" target="_blank" rel="noopener" data-c="OPEN">Try it live ↗</a></div></article>
+<article class="card w rv" data-href="#contact" data-c="HIRE"><span class="big">W</span><div><span class="live">WEBSITES · WHAT I DO BEST</span><h3>I build websites that earn their keep</h3><p>Fast, responsive, designed-not-templated sites — from a live AI product to small-business sites. Seaside is my current build: websites for small food businesses in San Diego. I handle design, front-end, content and deployment, so clients get one person and a live link.</p></div><div class="chips"><i>HTML / CSS / JS</i><i>Next.js</i><i>Responsive design</i><i>Vercel</i><i>Small business</i><i>Content + SEO</i></div></article>
+<article class="card rv" data-href="https://github.com/nandapranav/navdesign" data-c="CODE"><span class="big">GH</span><div><span class="no">OPEN SOURCE</span><h3>navdesign</h3><p>A free website-design skill &amp; plugin for Claude Code: design-first workflow, 10 aesthetic directions, design systems, anti-slop rules and an HTML audit script.</p></div><div><div class="chips"><i>Python</i><i>Design systems</i></div><a class="btn mag" style="margin-top:22px" href="https://github.com/nandapranav/navdesign" target="_blank" rel="noopener" data-c="CODE">View repo ↗</a></div></article>
 <article class="card rv"><span class="big">02</span><div><span class="no">IMPACT</span><h3>Menstrual health initiative</h3><p>Raised $2,000+ for menstrual health education in India — while people said a teenage boy shouldn't be involved. Watch me.</p></div><div class="chips"><i>$2K+ raised</i><i>Girls' education</i></div></article>
 <article class="card h rv"><span class="big">03</span><div><span class="no">CLIMATE</span><h3>C-Daith</h3><p>Started because the world's on fire and someone had to do something.</p></div><div class="chips"><i>Founder</i><i>Climate</i></div></article>
 <article class="card h rv"><span class="big">04</span><div><span class="no">HEALTH</span><h3>Nicotine-Free Advocates</h3><p>Co-founded because the vape epidemic was actually getting boring. Peer-led, loud, and aimed at students.</p></div><div class="chips"><i>Co-founder</i><i>Advocacy</i></div></article>
@@ -201,7 +239,7 @@ footer{display:flex;justify-content:space-between;padding:30px 4vw;font:400 11px
 <footer><span>© 2026 Pranav Nanda</span><span>Built at 2AM. Psst — try the Konami code.</span><span>San Diego, CA</span></footer>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fine=matchMedia('(hover:hover)').matches;
 /* loader */
 let n=0;const ln=$('#ln');
@@ -210,21 +248,52 @@ const iv=setInterval(()=>{n+=Math.ceil(Math.random()*18);if(n>=100){n=100;clearI
 const c1=$('#cur'),c2=$('#cur2');let mx=0,my=0,x2=0,y2=0;
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`});
 (function f(){x2+=(mx-x2)*.15;y2+=(my-y2)*.15;c2.style.transform=`translate(${x2}px,${y2}px) translate(-50%,-50%)`;requestAnimationFrame(f)})();
-$$('a,.btn,.card,.photo').forEach(el=>{el.addEventListener('mouseenter',()=>{c2.classList.add('big');c2.textContent=el.dataset.c||(el.classList.contains('card')?'VIEW':'')});el.addEventListener('mouseleave',()=>{c2.classList.remove('big');c2.textContent=''})});
-/* magnetic */
-$$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
+/* cursor state: the innermost hovered target wins, so a button inside a card shows its own label */
+let curEl=null;
+addEventListener('mouseover',e=>{const el=e.target.closest('a,button,.card[data-href],.photo,canvas');if(el===curEl)return;curEl=el;
+  if(!el||el.tagName==='CANVAS'){c2.classList.remove('big');c2.textContent='';c2.style.opacity=el?0:1;return}
+  c2.style.opacity=1;c2.classList.add('big');c2.textContent=el.dataset.c||(el.classList.contains('photo')?'HI':'')});
+document.addEventListener('mouseleave',()=>{c1.style.opacity=c2.style.opacity=0});
+document.addEventListener('mouseenter',()=>{c1.style.opacity=c2.style.opacity=1});
+addEventListener('mousedown',e=>{c2.classList.add('down');if(!fine)return;const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650)});
+addEventListener('mouseup',()=>c2.classList.remove('down'));
+/* whole card is clickable when it has a destination; real links inside still work on their own */
+$$('.card[data-href]').forEach(card=>{card.setAttribute('role','link');card.tabIndex=0;
+  const go=()=>{const h=card.dataset.href;if(h.startsWith('#')){$(h).scrollIntoView({behavior:'smooth'})}else window.open(h,'_blank','noopener')};
+  card.addEventListener('click',e=>{if(e.target.closest('a'))return;go()});
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===card)go()})});
+/* magnetic (spring-smoothed) */
+$$('.mag').forEach(el=>{let tx=0,ty=0,x=0,y=0,raf=0;const step=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;el.style.transform=`translate(${x}px,${y}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.1)raf=requestAnimationFrame(step);else{raf=0;if(!tx&&!ty)el.style.transform=''}};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();tx=(e.clientX-r.left-r.width/2)*.3;ty=(e.clientY-r.top-r.height/2)*.4;kick()});
+  el.addEventListener('mouseleave',()=>{tx=ty=0;kick()})});
+/* hero: split name into letters for a staggered rise */
+$$('#hero h1 .l>span').forEach((s,li)=>{s.innerHTML=[...s.textContent].map((c,i)=>`<span class="ch" style="transition-delay:${.05+li*.15+i*.045}s">${c}</span>`).join('')});
+$$('.snap>*').forEach((e,i)=>e.style.transitionDelay=1+i*.08+'s');
+/* nav: scramble text on hover + active section highlight */
+const glyph='!<>-_\\/[]{}—=+*^?#';
+$$('nav ul a').forEach(a=>{const orig=a.textContent;let fr=0,id=0;a.addEventListener('mouseenter',()=>{cancelAnimationFrame(id);fr=0;(function s(){a.textContent=[...orig].map((c,i)=>i<fr/2?c:glyph[Math.random()*glyph.length|0]).join('');if(fr++<orig.length*2)id=requestAnimationFrame(s);else a.textContent=orig})()})});
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav ul a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','work','golf','contact'].forEach(id=>navObs.observe($('#'+id)));
+/* stagger card reveals and chips */
+$$('.grid .card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*.1+'s';$$('.chips i',c).forEach((ch,j)=>ch.style.transitionDelay=.3+j*.06+'s')});
 /* typed roles */
 const roles=['Founder, FeTherapy','Full-stack developer','Varsity golfer','Storyteller & content nerd','Chaos-fueled executor'];let ri=0,ci=0,del=false;
 (function t(){const w=roles[ri];$('#roles').textContent=w.slice(0,ci);if(!del&&ci++==w.length){del=true;return setTimeout(t,1400)}if(del&&--ci<0){del=false;ci=0;ri=(ri+1)%roles.length}setTimeout(t,del?30:70)})();
 /* marquee */
 const mq=['FOUNDER','WEBSITES','FULL-STACK','VARSITY GOLF','UC SAN DIEGO','SHIPS FAST','1,000+ USERS','$2K+ RAISED','CONTENT','COMMUNITY'];
 $('#mqin').innerHTML=[...mq,...mq,...mq,...mq].map(w=>`<span>${w}</span><span>✦</span>`).join('');
+const mqin=$('#mqin'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let mqx=0,mqv=1,lastY=scrollY,mqHover=false;
+$('.mq').addEventListener('mouseenter',()=>mqHover=true);$('.mq').addEventListener('mouseleave',()=>mqHover=false);
+(function mqLoop(){const dy=scrollY-lastY;lastY=scrollY;const dir=dy<0?-1:dy>0?1:Math.sign(mqv)||1;const target=mqHover?0:dir*(1+Math.min(Math.abs(dy)*.25,14));mqv+=(target-mqv)*.08;if(!reduce){mqx-=mqv;const half=mqin.scrollWidth/2;if(mqx<=-half)mqx+=half;if(mqx>0)mqx-=half;mqin.style.transform=`translateX(${mqx}px)`}requestAnimationFrame(mqLoop)})();
 /* word-reveal bio */
 const bio=$('#bio');bio.innerHTML=bio.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const ws=$$('#bio span');
 /* scroll */
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
-$$('.rv').forEach(e=>rv.observe(e));
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');rv.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';t.classList.add('done')},1600)}}),{threshold:.15});
+$$('.rv').forEach(e=>{if(e.tagName!=='H2')rv.observe(e)});
+const hv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('h2.rv',e.target).forEach(h=>h.classList.add('in'));hv.unobserve(e.target)}}),{threshold:.2});
+$$('h2.rv').forEach(h=>hv.observe(h.parentElement));
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const el=e.target,t=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'';let st=null;(function a(ts){st??=ts;const k=Math.min((ts-st)/1800,1),v=Math.floor(t*(1-Math.pow(1-k,4)));el.textContent=p+v.toLocaleString()+(k==1?s:'');k<1&&requestAnimationFrame(a)})(performance.now())}),{threshold:.6});
 $$('.v').forEach(e=>cnt.observe(e));
 addEventListener('scroll',()=>{const h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-h.clientHeight);$('#prog').style.width=sc*100+'%';
@@ -251,12 +320,13 @@ g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(hole.x,hole.y);g.lineT
 if(!done){ball.x+=ball.vx;ball.y+=ball.vy;ball.vx*=.985;ball.vy*=.985;
 if(ball.x<8||ball.x>W-8){ball.vx*=-.8;ball.x=Math.min(Math.max(ball.x,8),W-8)}if(ball.y<8||ball.y>H-8){ball.vy*=-.8;ball.y=Math.min(Math.max(ball.y,8),H-8)}
 const d=Math.hypot(ball.x-hole.x,ball.y-hole.y),sp=Math.hypot(ball.vx,ball.vy);
-if(d<hole.r&&sp<7){done=true;ball.x=hole.x;ball.y=hole.y;const msg=shots==1?'HOLE IN ONE. THAT\'S THE VARSITY IN ME.':`SUNK IN ${shots} — DRAG TO PLAY AGAIN`;$('#golfmsg').textContent=msg;toast(shots==1?'🏌️ HOLE IN ONE':'⛳ NICE PUTT')}
+if(d<hole.r&&sp<7){done=true;ball.x=hole.x;ball.y=hole.y;const msg=shots==1?'HOLE IN ONE. THAT\'S THE VARSITY IN ME.':`SUNK IN ${shots} — DRAG TO PLAY AGAIN`;$('#golfmsg').textContent=msg;toast(shots==1?'🏌️ HOLE IN ONE':'⛳ NICE PUTT');const cr=cv.getBoundingClientRect();confetti(cr.left+hole.x*cr.width/W,cr.top+hole.y*cr.height/H,shots==1?90:45)}
 else if(d<hole.r*2.5&&sp<7){ball.vx+=(hole.x-ball.x)*.003;ball.vy+=(hole.y-ball.y)*.003}}
 if(!done){g.fillStyle='#fff';g.shadowColor='#c6ff3d';g.shadowBlur=14;g.beginPath();g.arc(ball.x,ball.y,8,0,7);g.fill();g.shadowBlur=0}
 if(drag){const dx=ball.x-drag.x,dy=ball.y-drag.y,m=Math.min(Math.hypot(dx,dy),160),a=Math.atan2(dy,dx);g.strokeStyle='#c6ff3d';g.setLineDash([6,8]);g.lineWidth=3;g.beginPath();g.moveTo(ball.x,ball.y);g.lineTo(ball.x+Math.cos(a)*m*2.4,ball.y+Math.sin(a)*m*2.4);g.stroke();g.setLineDash([]);g.fillStyle='#c6ff3d';g.font='12px JetBrains Mono';g.fillText(Math.round(m/1.6)+'%',ball.x-12,ball.y-18)}
 requestAnimationFrame(loop)})();
 /* easter egg */
+function confetti(x,y,n){if(reduce)return;const cols=['#c6ff3d','#b58cff','#ff2e88','#f3efe8'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.background=cols[i%4];d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=4+Math.random()*9;let px=0,py=0,vx=Math.cos(a)*v,vy=Math.sin(a)*v-6,r=Math.random()*360,t=0;(function f(){vy+=.35;vx*=.98;px+=vx;py+=vy;r+=vx*4;t++;d.style.transform=`translate(${px}px,${py}px) rotate(${r}deg)`;d.style.opacity=1-t/90;t<90?requestAnimationFrame(f):d.remove()})()}}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2200)}
 const kk=[38,38,40,40,37,39,37,39,66,65];let ki=0;
 addEventListener('keydown',e=>{ki=e.keyCode==kk[ki]?ki+1:0;if(ki==kk.length){ki=0;toast('🔥 CHAOS MODE UNLOCKED');document.documentElement.style.setProperty('--acc','#ff2e88');document.body.style.animation='h 3s linear infinite';const s=document.createElement('style');s.textContent='@keyframes h{to{filter:hue-rotate(360deg)}}';document.head.appendChild(s)}});
